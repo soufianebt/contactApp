@@ -48,3 +48,13 @@ Our application provides its users with a telephone contact management, where th
 |----------------------------------------------|--------------------------------------------------|-----------------------------------------------------------|
 | ![CallOption](SnapShoots/CallOption.jpg) | ![Email Option](SnapShoots/email%20Option.jpg) | ![Contact Option](SnapShoots/ShareLocalisationOption.jpg) |
 
+## Development and CI
+
+The project uses Node.js 16.20.2 with npm. Install the locked dependencies and create a production build with:
+
+```sh
+npm ci
+npm run build -- --configuration=production
+```
+
+GitHub Actions runs the production build on pushes and pull requests. Successful runs publish the web build (`www/`) as a downloadable artifact. Deployment is not configured because the project does not specify a hosting or app-store target.
